@@ -228,7 +228,7 @@ export const PlanGroupsField = React.forwardRef<
               <ScrollArea
                 scrollbars="horizontal"
                 className={cn(
-                  "min-w-0 w-full max-w-full overflow-hidden rounded-2xl border [&_[data-slot=table-container]]:w-auto [&_[data-slot=table-container]]:overflow-x-visible",
+                  "w-full max-w-full min-w-0 overflow-hidden rounded-2xl border [&_[data-slot=table-container]]:w-auto [&_[data-slot=table-container]]:overflow-x-visible",
                   selected
                     ? "border-primary ring-1 ring-primary/30"
                     : "hover:border-muted-foreground/40",

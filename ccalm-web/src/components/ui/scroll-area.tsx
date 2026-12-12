@@ -36,10 +36,7 @@ function ScrollArea({
         <ScrollBar className={scrollbarClassName} />
       ) : null}
       {scrollbars === "horizontal" || scrollbars === "both" ? (
-        <ScrollBar
-          orientation="horizontal"
-          className={scrollbarClassName}
-        />
+        <ScrollBar orientation="horizontal" className={scrollbarClassName} />
       ) : null}
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
