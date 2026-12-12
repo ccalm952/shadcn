@@ -36,7 +36,10 @@ function ScrollArea({
         <ScrollBar className={scrollbarClassName} />
       ) : null}
       {scrollbars === "horizontal" || scrollbars === "both" ? (
-        <ScrollBar orientation="horizontal" />
+        <ScrollBar
+          orientation="horizontal"
+          className={scrollbarClassName}
+        />
       ) : null}
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
@@ -54,8 +57,8 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        // 上下 inset 读继承的 --scroll-corner-inset（弹层圆角变量）；未设置则为 0
-        "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent data-vertical:py-[var(--scroll-corner-inset,0px)]",
+        // 圆角内缩：自身 rounded-* 由 index.css 映射；或继承父级 [--scroll-corner-inset]（弹层等）
+        "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-horizontal:px-[var(--scroll-corner-inset,0px)] data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent data-vertical:py-[var(--scroll-corner-inset,0px)]",
         className,
       )}
       {...props}

@@ -209,7 +209,12 @@ export function FeeItemsPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <Table>
+            <Table className="w-full table-fixed">
+              <colgroup>
+                <col className="w-1/3" />
+                <col className="w-1/3" />
+                <col className="w-1/3" />
+              </colgroup>
               <TableHeader>
                 <TableRow>
                   <TableHead>项目名称</TableHead>
@@ -321,7 +326,7 @@ export function FeeItemsPage() {
             <AlertDialogDescription>
               {removing?.kind === "category"
                 ? `确定删除分类「${removing.category.name}」吗？`
-                : `确定删除项目「${removing?.item.name ?? ""}」吗？已开的收费单不受影响。`}
+                : `确定删除项目「${removing?.item.name ?? ""}」吗？若病历治疗计划或收费单仍在使用，将无法删除。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

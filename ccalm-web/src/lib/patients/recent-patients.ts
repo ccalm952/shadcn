@@ -31,3 +31,15 @@ export function saveRecentPatients(list: RecentPatient[]) {
 export function rememberRecentPatient(patient: RecentPatient) {
   saveRecentPatients(pushRecentPatient(loadRecentPatients(), patient));
 }
+
+export function removeRecentPatient(
+  list: RecentPatient[],
+  id: number,
+): RecentPatient[] {
+  return list.filter((p) => p.id !== id);
+}
+
+/** 从最近列表去掉一条 */
+export function forgetRecentPatient(id: number) {
+  saveRecentPatients(removeRecentPatient(loadRecentPatients(), id));
+}
