@@ -4,6 +4,7 @@ import { Plus, X } from "lucide-react";
 import { ToothPositionField } from "@/components/tooth-chart/tooth-chart";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { cn } from "cn";
 import type { FeeItem } from "@/lib/fee-catalog/types";
@@ -224,15 +225,16 @@ export const PlanGroupsField = React.forwardRef<
               />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <div
+              <ScrollArea
+                scrollbars="horizontal"
                 className={cn(
-                  "min-w-0 overflow-x-auto rounded-2xl border",
+                  "w-full max-w-full min-w-0 overflow-hidden rounded-2xl border [&_[data-slot=table-container]]:w-auto [&_[data-slot=table-container]]:overflow-x-visible",
                   selected
                     ? "border-primary ring-1 ring-primary/30"
                     : "hover:border-muted-foreground/40",
                 )}
               >
-                <Table>
+                <Table className="min-w-[40rem]">
                   <TableBody>
                     {group.lines.length ? (
                       group.lines.map((line, lineIndex) => {
@@ -312,7 +314,7 @@ export const PlanGroupsField = React.forwardRef<
                     )}
                   </TableBody>
                 </Table>
-              </div>
+              </ScrollArea>
               {selected && activeLineIndex != null ? (
                 <p className="text-xs text-muted-foreground">
                   已选中明细行：再点左侧收费项目将替换本行（牙位与数量保留）

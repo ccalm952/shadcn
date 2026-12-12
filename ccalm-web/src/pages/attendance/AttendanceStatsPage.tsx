@@ -405,7 +405,7 @@ export function AttendanceStatsPage() {
           <div className={cn("text-sm", attendanceErrorTextClass)}>{error}</div>
         ) : null}
 
-        <div className="overflow-x-auto rounded-md border border-border">
+        <ScrollArea className="w-full max-w-full overflow-hidden rounded-md border border-border [&_[data-slot=table-container]]:w-auto [&_[data-slot=table-container]]:overflow-x-visible">
           <Table className="min-w-[860px] table-fixed">
             <TableHeader className={attendanceTableHeaderClass}>
               {table.getHeaderGroups().map((hg) => (
@@ -736,7 +736,8 @@ export function AttendanceStatsPage() {
                   ))}
             </TableBody>
           </Table>
-        </div>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
 
         <div className={cn("text-xs", attendanceMutedTextClass)}>
           <span>当前月份：{month}</span>

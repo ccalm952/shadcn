@@ -317,7 +317,7 @@ export function CheckInRangePage() {
                 />
                 {placeInputFocused && placeName.trim() ? (
                   <ScrollArea
-                    className="absolute top-full z-50 mt-1 max-h-72 w-full rounded-2xl border bg-popover text-popover-foreground shadow-md [--scroll-corner-inset:var(--radius-2xl)]"
+                    className="absolute top-full z-50 mt-1 max-h-72 w-full overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-md"
                     viewportClassName="max-h-72 p-1"
                   >
                     {loadingPlaceSuggestions ? (

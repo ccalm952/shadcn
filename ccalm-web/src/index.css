@@ -138,6 +138,29 @@
   scrollbar-gutter: stable;
 }
 
+/* ScrollArea 自身带 rounded-* 时，滚动条内缩跟圆角 token 对齐 */
+[data-slot="scroll-area"].rounded-sm {
+  --scroll-corner-inset: var(--radius-sm);
+}
+[data-slot="scroll-area"].rounded-md {
+  --scroll-corner-inset: var(--radius-md);
+}
+[data-slot="scroll-area"].rounded-lg {
+  --scroll-corner-inset: var(--radius-lg);
+}
+[data-slot="scroll-area"].rounded-xl {
+  --scroll-corner-inset: var(--radius-xl);
+}
+[data-slot="scroll-area"].rounded-2xl {
+  --scroll-corner-inset: var(--radius-2xl);
+}
+[data-slot="scroll-area"].rounded-3xl {
+  --scroll-corner-inset: var(--radius-3xl);
+}
+[data-slot="scroll-area"].rounded-4xl {
+  --scroll-corner-inset: var(--radius-4xl);
+}
+
 [data-slot="scroll-area-thumb"] {
   background: color-mix(in oklch, var(--muted-foreground) 28%, transparent);
 }

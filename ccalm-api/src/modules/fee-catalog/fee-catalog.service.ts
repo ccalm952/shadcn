@@ -99,16 +99,31 @@ export class FeeCatalogService {
   }
 
   async updateItem(id: number, dto: SaveFeeItemDto) {
-    await this.findItem(id);
+    const existing = await this.findItem(id);
     await this.findCategory(dto.categoryId);
+    const name = dto.name.trim();
     try {
-      return await this.prisma.feeItem.update({
-        where: { id },
-        data: {
-          categoryId: dto.categoryId,
-          name: dto.name.trim(),
-          price: roundMoney(dto.price),
-        },
+      return await this.prisma.$transaction(async (tx) => {
+        const updated = await tx.feeItem.update({
+          where: { id },
+          data: {
+            categoryId: dto.categoryId,
+            name,
+            price: roundMoney(dto.price),
+          },
+        });
+        // 名称快照随目录改名回写；单价仍用各自报价，不跟着改
+        if (name !== existing.name) {
+          await tx.treatmentPlanLine.updateMany({
+            where: { feeItemId: id },
+            data: { name },
+          });
+          await tx.chargeItem.updateMany({
+            where: { feeItemId: id },
+            data: { name },
+          });
+        }
+        return updated;
       });
     } catch (error) {
       if (isPrismaUniqueViolation(error)) {
@@ -120,6 +135,18 @@ export class FeeCatalogService {
 
   async removeItem(id: number) {
     await this.findItem(id);
+    const [planLineCount, chargeItemCount] = await Promise.all([
+      this.prisma.treatmentPlanLine.count({ where: { feeItemId: id } }),
+      this.prisma.chargeItem.count({ where: { feeItemId: id } }),
+    ]);
+    if (planLineCount > 0 || chargeItemCount > 0) {
+      const parts: string[] = [];
+      if (planLineCount > 0) parts.push(`治疗计划 ${planLineCount} 处`);
+      if (chargeItemCount > 0) parts.push(`收费单 ${chargeItemCount} 处`);
+      throw new BadRequestException(
+        `仍有病历在使用该项目（${parts.join("、")}），请先改掉后再删除`,
+      );
+    }
     await this.prisma.feeItem.delete({ where: { id } });
     return { ok: true };
   }

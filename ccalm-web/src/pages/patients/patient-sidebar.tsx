@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronLeft, ChevronRight, Settings2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Settings2, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -14,6 +14,7 @@ import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/errorMessage";
 import { PATIENT_AUTO_GROUPS, type PatientGroup } from "@/lib/patients/groups";
 import {
+  forgetRecentPatient,
   loadRecentPatients,
   RECENT_PATIENTS_EVENT,
   type RecentPatient,
@@ -76,10 +77,12 @@ function PatientLinks({
   patients,
   currentId,
   extra,
+  onRemove,
 }: {
   patients: RecentPatient[];
   currentId: number | null;
   extra: (p: RecentPatient) => React.ReactNode;
+  onRemove?: (id: number) => void;
 }) {
   const { pathname, search } = useLocation();
   const params = new URLSearchParams(
@@ -91,20 +94,32 @@ function PatientLinks({
   return (
     <div className="flex flex-col gap-1">
       {patients.map((p) => (
-        <Button
-          key={p.id}
-          variant={p.id === currentId ? "secondary" : "ghost"}
-          className="w-full justify-between"
-          nativeButton={false}
-          render={
-            <Link
-              to={`${ROUTES.patients.detail(p.id)}${query ? `?${query}` : ""}`}
-            />
-          }
-        >
-          <span className="truncate">{p.name}</span>
-          <span className="text-muted-foreground">{extra(p)}</span>
-        </Button>
+        <div key={p.id} className="flex items-center gap-0.5">
+          <Button
+            variant={p.id === currentId ? "secondary" : "ghost"}
+            className="min-w-0 flex-1 justify-between"
+            nativeButton={false}
+            render={
+              <Link
+                to={`${ROUTES.patients.detail(p.id)}${query ? `?${query}` : ""}`}
+              />
+            }
+          >
+            <span className="truncate">{p.name}</span>
+            <span className="truncate text-muted-foreground">{extra(p)}</span>
+          </Button>
+          {onRemove ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-7 shrink-0 text-muted-foreground"
+              onClick={() => onRemove(p.id)}
+            >
+              <X className="size-3.5" />
+            </Button>
+          ) : null}
+        </div>
       ))}
     </div>
   );
@@ -253,6 +268,13 @@ export function PatientSidebar({
                     patients={recent}
                     currentId={currentId}
                     extra={(p) => p.chartNo}
+                    onRemove={(id) => {
+                      forgetRecentPatient(id);
+                      if (id === currentId) {
+                        sessionStorage.removeItem(LAST_DETAIL_KEY);
+                        void navigate(ROUTES.patients.root);
+                      }
+                    }}
                   />
                 </ScrollArea>
               </TabsContent>
